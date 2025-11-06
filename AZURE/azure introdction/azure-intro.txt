@@ -1,0 +1,54 @@
+explain what is region ---and az's----
+
+-----regions are nothing but the data centres where the data centres availabilty zones are located
+why regions----why all data centrs are created in one place---the data centres are located in AZ inside region--
+because of
+
+---- for global reach and latency ....they created a region acrross the world---
+
+for eg.i created one apllication and deployed in india sever-------if peopel from america are accessing my application ---
+then request and respons have to travel from long distance---certain ammount of delay is there---this delay is called lataency---
+--to avoid this high latency--they created regions---so where we can deploy our application-
+
+why there more then 1 region----if one goes down ...anather will be there----so no down time is there
+
+
+resourcess---resource manager ----resorece group ---RGM---
+
+    A) resource and resource manager
+
+what is resource exactly----
+
+if developer or any engineer your team say to taht they want some vm or datatbase ...you are devops engineer working on azure---
+
+you will create 1 vm or database and give it to them -----this creation of vm or database is called resource
+
+MIicro soft offers bunch of servicess---using this servicess what you create is nothiung-but exactly the resourcess---
+
+this ctreation of vm and all confrigration information will taken bye resorce manager and this RM will create a resource by taking all the parameters
+
+(explian on drawing pad)
+  --so basically resorce is outcome of service that u used---this reorce is created by RM--
+
+if you creating resource using UI/ CLI/API requst goes only in RM---AND then rm create that resource for you,,,,
+
+
+    B) Resource group--
+   
+  --it is mandatory to create RG---before creating resourcess-----you cant create resorurce without RG----
+
+
+ RG -- Is grouping of resorcess---it' makes easy for tracking----for cost optimization---
+
+you can create a RG for different projects---for dev--for prod--for payment---transaction team--UI team---so you track this---which department/team 
+is using which servicess----
+
+if manager is asking you which is usnig wich resoreces----so you can tell easily--by seeing RG---
+
+show how to create RG----AND then create one VM---
+
+
+
+
+
+

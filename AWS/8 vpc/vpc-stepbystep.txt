@@ -1,0 +1,53 @@
+explain what is vpc and why vpc
+----------------public subnet and private subnet
+-------------------IG and NAT 
+----------------------CIDR
+---------------------
+
+https://www.kerno.io/learn/what-is-aws-vpc-tutorial
+
+aws reserve 5 ips per subnet (router, network adress,broadcasts, dns ,future use.....so dontget 256ip.....you get only 251 ips
+hands on    -----1)create vpc
+12.0.0.0/16
+12.0.1.0/16
+---------------2)create IG
+---------------3)attch to vpc
+----------------4)vpc dashbord --creat public and private subnet(12.0.1.0/24) (12.0.2.0/16)
+-----------------5)create rout table-----edit rout -----add route 0.0.0.0/0  ---target iG
+--------------------6)ROUT TABLES-----subnet association-----EDIT subnet association ----public subnet
+----now for private-----go to rout table----create rout table----private----select vpc---
+--------------------subnet association-----private subnet----
+
+-------------create instance in the vpc in public subnet -----enable ip-----
+--------
+
+
+
+
+---------------bastionhost/jump server (IT is always available in public subnet)
+-------------------------------create vpc 12.0.0.0/16
+-------------------------------create IG----CLICK ON IG aftere creating----action ---attach to vpc
+-------------------------------go to the vpc again ----create subnet----public and private---put name public-1a ---and select the corresponding zone 1a and 
+give ip range 12.0.1.0/24-----for private ---12.0.3.0/24
+-------------------------------create rout table----for public subnet so ig will link to public subnet through route table
+-------------------------------after creating RT ---go to RT---subnet association ---edit subnet association---select public subnet
+-------------------------------then again got RT ----routs(just left side of subnet association)----edit rout---add rout 0.0.0.0/0--select target--IG
+-------------------------------CREATE similarly for private subnet(no IG....BECAUSE ITS priavte)...only create route--select this RT---subnet association--select private sbnet
+-------------------------------now create two instance for pb(bastion host) and private..use different image ---amazon linux and ubuntu---.and will se how instance in public subnet will communicate 
+                               or access the instance in private subnet ---enable auto assign public ip---
+-------------------------------same kp for private instance ---use same kp ---not enable auto assign public ip for pravate instance
+---------------------imp-------in security group rule----add ip of bastion host i.e 12.0.1.0/24------
+-------------------------------shh the bastion host instance----
+-------------------------------go to the loacal system---loacate your kp--and open git bash there----ll----change permission---chmod 400-- 
+
+                               --now you are in bastion host server in public subnet---
+                               ---open duplicate tab----got praivate instance---copy kp name ----open your bastion host terminal that you have already logged in---vim kp name--
+                                copy all encrpted kp content and paste it inside vim kpname in bastion host----change permission chmod 400 kp name---then shh---
+                               ----now you are in private instance from bastion host...            
+
+
+-----------------VPCTransistgatway
+
+-------------------vpc apigateway
+
+-----------------------vpc peering

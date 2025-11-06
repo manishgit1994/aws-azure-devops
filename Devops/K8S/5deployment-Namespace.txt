@@ -1,0 +1,118 @@
+
+    1 banega container---phir banega pod---the uski deployment--and then service to access from outside user--
+
+
+
+namespace in k8s ---we will create namespace and create nginx pod inside name space---
+
+--create directory --myk8s---and perform all procedure
+
+==kubectl get ns    or   kubectl get namespace
+
+you can create differnt ns for different application or microserevices---
+
+deafaullt
+kubenodeleases 
+---------when you create noedes----all info goes into  kubenodeleases
+
+kubepublic--- publically acceseble service [pod info
+kubesystem---- system level pod info
+stoarge---stoarage related
+
+
+if u havnt create namespace ----then it goes into default namespace---
+
+but all pods are running in kubesystem name space---
+==kubectl get nodes -n kubesystem 
+
+how to create name space---
+
+==kubectl create ns nginx
+
+kubectl get ns
+
+you ll see niginx ns is created---
+==kubectl run nginx --image=niginx
+
+
+the niginx pod is created--just like we create docker run niginx---
+
+now---
+==kubectl get pods  ---u ll see nignx pod
+
+but this pod is created in default ns---so delet is using
+== kubectl delete pod nginx
+
+remember this nginx fetch the image from dockerhub----all deployments in k8s pull the images from docker hub registry
+
+now create pod nginx in ns nginx
+
+==kubectl run nginx --image=niginx ns nginx
+
+now =kubectl get pods ns nginx 
+
+you will see nginx pod is ready
+
+delete all pods and ns
+ 
+now we did this using command line-----now same thing will do with the help of yamal fil--called as manifest.yaml
+
+remember ---everything in k8s is manifest file----mf for cluster---mf for pod---mf for deployment...
+mf for namespace--and so on---
+
+for pod
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+
+
+kubectl apply -f 
+
+kubectl exec -it (podname) -n (namespace) -- bash
+
+for dubuuging
+kubectl describe pod (podname)
+
+
+pod creation using docker image is ok or simple---but sacling is important scaling the pods---
+
+here for auto scaling and autohealing we use deployment
+in deployment we set repicas of pods
+
+vim deployment.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 80
+
+ 
+
+
+
+

@@ -1,0 +1,13 @@
+
+--what is cloud watch------watching all activities in aws environment--like watchmen on gate---
+--like your creating ec2 instances---uploading data on s3---inertacting with other aws servicess---cloud watch watches or monitor all this activities.
+-- by monitoring ,alerting ,reporting and logging..
+
+----what is metrics ----what is alaarm...
+
+---
+
+
+
+
+

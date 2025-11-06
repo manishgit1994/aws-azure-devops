@@ -1,0 +1,17 @@
+--create two vpc----vpc only---12.0.0.0/16 for first vpc ----for second  13.0.0.0/16
+--create route table for vpc 1---select vpc 1---and create ---similarly for 2 nd vpc
+--create sbunet for each vpc---for 1st use cidr 12.0.1.0/24----for 2nd 13.0.1.0/24
+--goto vpc--route tables--select rt ---subnet association---edit---select subnet and save
+--create IG and attach to vpc 1---create rout to subnet---goto RT --edit RT--ADD ig to subnet
+similarly for 2 nd vpc---
+---create ec2 instance in each subnet----auto assign ip enable...add sg http--use different kp---
+---goto vpc----peering connection---acepter and requster vpc---then ill show pending aceptance ---
+--- go to action----and acept the request--
+copy the cidr range of vpc 2---
+modify the route table---goto the route table of vpc 1----edit route---paste the cidr range of vpc 2 in destination
+---in target --use  vpc peering --add connection and save----
+simlarly do vise vaersa---goto the route table of vpc 2----edit route---paste the cidr range of vpc 1in destination
+---in target --use  vpc peering --add connection and save----
+---shh in bothe ec2 instancess---
+
+watch for refer.....tws---https://www.youtube.com/watch?v=UVNVPquIkXE

@@ -1,0 +1,39 @@
+  A)introduction k8s--- its basically google product--google apllication getting crashed befor 2014--manually up crashed containers--
+       -then googlle launch borg---tagada tools tha---called as borg--for auto scaling in case of heavy trafic and auto healing in case of crashed container
+       -k8s initial name was borg---then goole open source it--supoorts all cloud pALTFORMS---
+       -but ensure student having knowledgw of docker---ask them --how to write docker file and and docker installation and cammands-
+       -k8s orchestrete conatiners---like front end ,back end or database container---so they can communicate--
+        and k8s manage this usnig master and worker nodes--
+---------k8s is CNCF(cloud native  computing foundation) graduate --it helps to grow or you can develop the open source tools---they provide all the support
+        for this---k8s --helm--argocd--
+        why k8s----because of microservices ----monolith vs micro service-----
+               example 1 building or you chawl ....10 rooms-----single water supply--single ectricity meter --coomen aminities--
+               --if any problem in elctricity in one room----all room  will face problem----
+               same  problem in monolithic application ---if one of service goes down---then entire application face problem...beacuse all the 
+  thing that back end code---front end code ---database code---is in mono means in single repository---
+  so for this the solution is microservices---means all rooms having saparate elctricity connection---so others will not impacted
+  it means ---your front ned --back--database--you payment gateway service---your transaction service---and others service in your entire app 
+  is deploy independantly---so if any service having problem others will get impacted---because this microserv archteture is in high demand
+  ---and this services are basicallay containerized with docker  and and k8s manage this containers by providing auto scaling and auto healing
+   see the logo of k8s---the stering wheel is k8s--  
+
+ why logo of k8s is stering wheel---its ship wheel ---that carries container---
+
+--2)refer slide---what is orchestration---explain with example----how master handles all containers-----
+--3)use case of k8s---if docker containersied application crshed---due to heavy trafic---give examples od 10 the ssc or hsc results---heavy trafic at 11 am
+    due to server crashed--so k8s comes in the pictures---auto healing and auto scaling--
+--4)k8s architecture---cluster is group of nodes--
+ what is pod ---smallest unit in the k8s---refer slide and note book to explain architecture
+
+
+
+B)K8S INSTALLATION---using kind-
+       --SAERCH FOR OFFICIal k8s installation---
+after creating cluster---go for
+
+c) creating cluster using kind
+
+d)k8s deployment.yml creation
+
+
+E) namespace in k8s----isolated environment-------

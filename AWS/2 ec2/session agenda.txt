@@ -1,0 +1,23 @@
+all about AWS CLOUD PROVIDER
+                     --SG,KP,REGION,AZ, ETC
+
+
+
+agenda
+1)explain ppt
+2)create sample ec2 instance explaining all the terms(sg,kp,ami,storage, instance typeetc) for 
+           1)windows withe RDP client 
+           2)linux
+2) to explian security group and port watch https://www.youtube.com/watch?v=N3ISFtQ7K00
+                  install nginx and show how ports are work 
+3)ports and protocol
+4)explain user data nginx 
+
+
+ 
+
+
+
+interview question
+1)how to recover pem key if get deleted/lost..?
+2)types of instancess, 

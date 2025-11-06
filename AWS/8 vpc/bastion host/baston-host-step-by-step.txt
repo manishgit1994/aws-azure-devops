@@ -1,0 +1,24 @@
+-bastion host
+https://www.youtube.com/watch?v=ScdReTFp3Rw
+
+--------------bastionhost/jump server (IT is always available in public subnet)
+-------------------------------create vpc 12.0.0.0/16
+-------------------------------create IG----CLICK ON IG aftere creating----action ---attach to vpc
+-------------------------------go to the vpc again ----create subnet----public and private---put name public-1a ---and select the corresponding zone 1a and 
+give ip range 12.0.1.0/24-----for private ---12.0.3.0/24
+-------------------------------create rout table----for public subnet so ig will link to public subnet through route table
+-------------------------------after creating RT ---go to RT---subnet association ---edit subnet association---select public subnet
+-------------------------------then again got RT ----routs(just left side of subnet association)----edit rout---add rout 0.0.0.0/0--select target--IG
+-------------------------------CREATE similarly for private subnet(no IG....BECAUSE ITS priavte)...only create route--select this RT---subnet association--select private sbnet
+-------------------------------now create two instance for pb(bastion host) and private..use different image ---amazon linux and ubuntu---.and will se how instance in public subnet will communicate 
+                               or access the instance in private subnet ---enable auto assign public ip---
+-------------------------------same kp for private instance ---use same kp ---not enable auto assign public ip for pravate instance
+---------------------imp-------in security group rule----add ip of bastion host i.e 12.0.1.0/24------
+-------------------------------shh the bastion host instance----
+-------------------------------go to the loacal system---loacate your kp--and open git bash there----ll----change permission---chmod 400-- 
+
+                               --now you are in bastion host server in public subnet---
+                               ---open duplicate tab----got praivate instance---copy kp name ----open your bastion host terminal that you have already logged in---vim kp name--
+                                copy all encrpted kp content and paste it inside vim kpname in bastion host----change permission chmod 400 kp name---then shh---
+                               ----now you are in private instance from bastion host...            
+

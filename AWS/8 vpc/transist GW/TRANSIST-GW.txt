@@ -1,0 +1,9 @@
+number of vpc can communicate throgh Transists gateway---vpc peering is same but limited for 2,3 vpc
+
+
+creat three or two vpc---ig ---attch to vpc---create RT---create route to vpc---edit routes--add ig---subnet association---public subnet
+---create public ec2 into the same vpc's----use diffternt ip cidr---refer photo...
+--goto the vpc--creating transist gateway--- 
+---ASN ---Amazon Side Autonomous system number---
+
+create transist gateway attachment--for each vpc--

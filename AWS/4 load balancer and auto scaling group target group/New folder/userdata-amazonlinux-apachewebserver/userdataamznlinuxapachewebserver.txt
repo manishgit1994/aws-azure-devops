@@ -1,0 +1,10 @@
+#!/bin/bash
+sudo yum update -y
+
+#install apache web server
+sudo yum install -y httpd
+sudo systemctl start httpd
+sudo systemctl enable httpd
+
+#creat simple html
+echo"<html><h1>wellcome to the apache web server amazon linux -$(hostname)!</h1></html>"> /var/www/html/index.html

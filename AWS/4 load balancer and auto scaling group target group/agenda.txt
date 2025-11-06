@@ -1,0 +1,10 @@
+practicle
+0)explain ec2 launch templete
+1)create 3 instances>>>> apply user data of showing ip>>>>
+confirm your instances are up and running 
+2)create target group and then attach to load balancer
+
+steps (REFER NOTE BOOK)
+1)create ec2 luanch templete configuring all the things------this step will show how launch templete are created and why we need this
+2)explain what is autoscaling group ------explain tradistional with no asg and  using asg...min,max,desire 
+ 3)use the existing launch templete to create ASG

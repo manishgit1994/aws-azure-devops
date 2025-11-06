@@ -1,0 +1,35 @@
+
+
+what is vpc end point service----using this service yuo can access or comunicate with other aws services like s3, rds, etc..with in the same vpc region---
+because vpc is region specific
+
+
+
+
+steps...1)create vpc----vpc only---cide---11.0.0.0/16---
+--------2)create 2 public subnet ----11.0.2.0/24----11.0.3.0/24
+---------3)create 2 private subnet--11.0.4.0/24----11.0.5.0/24
+
+--------goto IG --create IG ----Attach to vpc---
+--------create 2 route Table for public subnet and private---after creating RT--- goto RT---subnet association---for public subnet
+-------create route for IG to public subnet---goto rt ---edit routs--add IG in target--- 
+-------now your public subnet has a internet access through IG
+-------now goto private RT---associate private subnets--- 
+
+
+next setup ec2 instance for public and private ----use same kp for both---
+
+to communicate from public to private instance----copy the kp content ---create a file i.e vim kp (same kp name) and paste the content in 
+the instance in public subnet instance-----change the permission of kp---chmod 400 ---
+imp is ---login with this kp but use ip of private instance--
+
+
+---create s3 in vpc---try aws s3 ls command---this will show error---
+aws configure---
+keys
+
+---setup vpc end point---goto vpc----scrolldown for endpoints---create end point--name ---aws service--select service--in this case s3--in same region of vpc
+---select vpc----select private RT---
+
+after this ...now go s3 ls---
+

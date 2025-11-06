@@ -1,0 +1,24 @@
+NAT GATEWAY 
+
+-------NG is for private subnet to access internet/to upgrade/to download package/new update--version update from out side need connection
+-------this connection is provided bye NG  to the instances in private subnet--this is one way communication--it means user can't acces instance in 
+private subnet through NG
+------NAT gateway will provide route to private subnet
+
+steps----1)create VPC----vpc only--12.0.0.0/16
+---------2)create subnet---goto the subnet--create public subnet---12.0.1.0/24---select 1 zone only for demo
+----------3)create private subnet---12.0.2.0/24
+----------4)create IG--attach to vpc --GOTO route table--creat rout table---goto this rout --edit rout --add IG TO THIS route--0.0.0.0/0--target ig
+-subnet association --edit subnet asso--private subnet---
+----------5)create route tablle for the private subnet in same vpc ---then subnet association for private subnet---
+----------6)create NAT gateway--got NG --AND CREATE--basically NG is attached to public subnet and linked to private subnet
+----------public and private connectivity---public connectivity is to access internet coonectivity to outside---private is to connect other vpc with
+  in the same region--vpc to vpc--
+---------7)allocate elastic IP---create it---then create NG
+----------8)Update rout table---goto RT---Private RT---Edit route ---0.0.0.0/0---target- -- NG--Select NG---SAVE
+---------9)SETUP EC2 FOR public instance---allow shh and hattp ports in SG --upload user date
+---------10)SETUP ec2 for private----not enable public ip ---add sg port 80 http---upload same userdata----
+--------ssh to public ec2 instancde---create file kp name--using touch---inside this paste kp content ---change permission----using privateip of private instance
+ do shh----login into private instance---
+------curl www.google.com-----ping www.google.com
+----goto vpc ---goto RT---PrivateRT---remove NAT---AND see the terminal... 

@@ -1,0 +1,23 @@
+kucrefer note book for this session
+
+HYPERVISOR AND VM ppt
+
+
+1)explain cloude computing
+                    -introduction to cloud computing with help of ppt
+                    -what is cloud computing, 
+                    -introduction to terminals,  gitbash,powershell,cmd,vscode,mobaxterm,putty
+
+                    -
+2)introduction to AWS
+                 -account opning
+                 -installations and setup all accounts(aws,github,docker,vscode,gitbash, and relative application for entire aws devops journy
+
+
+
+4)explaine basics of how applications are created and deploy on aws instances
+                                -three tier applications 
+                                - two tier applications
+                                - microservies and monolithic
+
+only basic 

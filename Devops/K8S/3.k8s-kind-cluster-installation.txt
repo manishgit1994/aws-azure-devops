@@ -1,0 +1,133 @@
+ 
+               K8S kind  cluster INSTALLATION
+
+---goto k8s install---install tools---and you will all isntallations on respective platforms---
+
+The "2/2 checks passed" status for an Amazon EC2 instance means that it has successfully passed two distinct health checks: 
+the System status check and the Instance status check. 
+
+cluser creation types
+1)kubeadm ----creat number of servers and merge into cluster---very costly--
+2)minikube---is for windows
+3)kind---lenux /mac----wich allows you to create cluster on a single instance or server---k8s in docker
+4)cloud----EKS/AKS/GKE----Thise are managed base cluster 
+
+kind and minikube---
+you need 1)kind
+         2)docker
+         3)kubectl
+
+1)create one ec2 instance--t2 medium---kp--pem---shh-hattp--https--storage--30gb--launch
+
+2)read only permission---chmod 400 kp
+
+3)search for kind on google------quickstart---kind for lenux---
+install kind on linux---
+
+x86 arm
+
+refer releasenote for k8s latest version
+4)commands----kind create cluster --image=kindest/node:v1.33.4@sha256:25a6018e48dfcaee478f4a59af81157a437f15e6e140bf103f85a2e7cd0cbbf2 
+--name=mykindcluster1---   refer kind site official--relese note for image
+
+you will permission denied ---because you have install docker fisrt----install docker--docker ps---permission denied
+
+whoami---
+
+sudo usermod -aG docker $USER && newgrp docker---allow ubuntu user to docker group add add refresh
+
+now usnig command create cluster-----
+
+now install kubectl from offcial site ...follow the steps---basically its CLI talk to api server in master node
+
+check all tools versions-------
+
+you are succefully created cluster using kind
+
+creating cluster----three nodes----1master 3 worker---
+
+  in this session we learn how to create three node cluster using using config.yaml
+
+ yaml---yet anather markup langauge---
+
+    key value type file----
+
+  create mkdir cluster name---vim config.yml
+
+goto kind official site---look for yamal ...scroll down---you will get referance yam
+
+in the config file we use docker image----this cluster is creating with kind ie k8s in docker thats why we use iamge below role
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+nodes:
+- role: controle-plane
+  image: kindest/node:v1.31.2
+- role: worker
+  image: kindest/node:v1.31.2
+- role: worker
+  image: kindest/node:v1.31.2
+- role: worker
+  image: kindest/node:v1.31.2
+  extraPortMappings:
+  - containerport: 80
+    hostport: 80
+    protocol: TCP
+  - containerport: 443
+    hostport: 443
+    protocol: TCP
+
+
+
+kind create cluster --name=mycluster --config=myconfig.yaml   
+
+
+
+after creating cluster ----explain how to switch to previous cluser----using set context commands
+
+kubectl get nodes --context=(clustername)
+kubectl config use-context (cliustername)----to swicth to anmather cluster
+
+
+
+---cluster using minikube---
+
+----create new direectory---mkdir minikubecluster---cd minikube
+
+goto minikube installation...copy commands--
+
+
+sudo apt update
+sudo apt install -y curl wget apt-transport-https
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER && newgrp docker
+curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+chmod +x minikube
+sudo mv minikube /usr/local/bin/
+
+for mac
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+
+for lenux
+curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+
+
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin/
+
+minikube start --driver=docker --vm=true 
+minikube status
+kubectl get nodes
+minikube stop
+
+minikube delete
+
+kubeadm----create difrent serverd and join them using token===cosdtly...
+
+
+
+
+

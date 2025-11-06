@@ -1,0 +1,37 @@
+
+
+what is s3---simple storage service-----explain ppt --explain bucket and basic--versioning --policies that gives rw permissions--bucket size---etc
+
+-----s3 have unique bucket name---globally unique--using terraform you can do this---
+handson 1) creat a sample bucket and upload sample data to show ...familier with s3 dashboard...
+
+---2)show how aws cli to access s3 bucket---configure it ..and access s3---refer ppt alongside to explain commands--
+3)explain s3 storage classes with ppt----
+--goto --s3 price and cost calculator....open aws price calculator---and show the how pricing is varies from standerd to glacier---
+
+4) using terraform creat bucket and upload sample data
+
+
+5)object tagging---you can create 10 tag on s3 object--key value format--catagories your object in s3 buckets using tagging---
+
+
+
+4) how to give access to anather aws account (iam user) s3 bucket policy---create one anather aws account iam user--rfer the slide
+                    -goto s3 ----create one bucket--add object
+                    -open IAM  user account and check for accessing s3 baucket
+--------------------now goto root user ----search IAM ---create policy---select service s3---list permission ---read permission--resource all--create policy
+--------------------now its time to assign this policy to the IAM user----goto--IAM ---users---permission policy--add permission--add permission
+                    --attach policy directly------search and selcet created policy--- add permission----now goto IAM user and try access s3 bucket...
+                                               
+
+5)enable public access for bucket using bucket policy----how to access your s3 bucket publically......
+
+6)presign URL for s3 bucket for temprory access time bound
+
+7)s3 cloudfront distrubution
+
+
+8)batch job replication------
+
+
+9)host static website-------- 
